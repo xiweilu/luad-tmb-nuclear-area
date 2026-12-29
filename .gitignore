@@ -1,0 +1,13 @@
+# Source-only repository. Keep all research workspaces outside this directory.
+*
+!/.gitignore
+!/README.md
+!/INPUTS.md
+!/requirements.txt
+!/requirements-imaging.txt
+!/figure2.R
+!/figures.R
+!/site_intervals.R
+!/luad/
+!/luad/*.py
+/luad/__pycache__/
