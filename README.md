@@ -10,6 +10,10 @@ This is a curated implementation of the analyses used in the manuscript. The ori
 
 The [TCGA directory](tcga/) contains the study cohort, public file identifiers, selected study variables and ordered fold assignments. The repository does not include slide images, figures, model weights, third-party source trees or a scanner-specific whole-slide reader. Earlier comparator training experiments summarised in Supplementary Table S2 are outside the scope of this release. Exact replication of the study requires the original inputs, their order, case keys, model versions and study fold plan. The hospital data are not distributed here.
 
+## Whole-slide preprocessing
+
+See [From TCGA whole slides to UNI embeddings](WSI.md) for OpenSlide reading, calibration, GrandQC filtering, JPEG encoding, ordered feature extraction and CPU checks.
+
 ## Setup
 
 Use Python 3.11 or later in an isolated environment. From the repository root, run the following commands after activating the environment.

@@ -51,7 +51,7 @@ Both formats require string case_id, integer key and areas, a list of retained p
 
 ## Optional image processing
 
-Work with authorised 256 × 256 RGB uint8 tiles, targeting 0.5 µm per pixel. Use the **actual** x and y pixel sizes at the 256-pixel scale. Scanner decoding, slide calibration and GrandQC inference remain local. The helpers in `luad.imaging` implement the following steps.
+Work with authorised 256 × 256 RGB uint8 tiles, targeting 0.5 µm per pixel. Use the **actual** x and y pixel sizes at the 256-pixel scale. See [whole-slide preprocessing](WSI.md) for local OpenSlide decoding, calibration and GrandQC inference. The helpers in `luad.imaging` implement the following steps.
 
 1. Apply `spatial_cap` to the ordered list of candidate QC regions (limit 128). Pass aligned integer GrandQC class-map crops to `accepted`. Keep at least 50% model tissue with at most 10% artefact within tissue and 1% unknown area. Cap the sorted eligible tiles at 1,024 per patient.
 2. Load a local UNI v1 checkpoint with `load_uni`. Use `encode(model, rgb_tiles)` in batches, preserving order. Use factors 0.8 and 1.2 separately on the same TCGA tiles for the colour sensitivity analysis. Save the resulting arrays as described above.

@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/INPUTS.md
+!/WSI.md
 !/requirements.txt
 !/requirements-imaging.txt
 !/figure2.R

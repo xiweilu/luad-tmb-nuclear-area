@@ -7,7 +7,7 @@ import numpy as np
 import tomllib
 import torch
 from scipy.ndimage import label
-from skimage.segmentation import watershed
+
 
 # First available threshold set in the analysis configuration.
 fg = np.array([0.6, 0.6, 0.5, 0.5, 0.5])
@@ -86,6 +86,7 @@ def load_hover(weights):
 
 
 def segment(prediction):
+    from skimage.segmentation import watershed
     instance = prediction[2:5].softmax(0).numpy()
     # Upstream proc_tile drops the first (background) channel before argmax.
     classes = prediction[6:].argmax(0).numpy()
