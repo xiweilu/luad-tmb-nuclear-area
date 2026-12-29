@@ -8,7 +8,7 @@ The primary outcome is a within-slide contrast. For each case we subtract the 90
 
 This is a curated implementation of the analyses used in the manuscript. The original machine-specific file readers have been replaced with a documented interface for local inputs. The statistical workflow starts with ordered UNI embeddings or the intermediate data for the desired stage. Selected image-processing functions are provided separately for researchers with access to images, calibration and model weights.
 
-The repository contains source code only. It does not include patient-level data, identifiers, fold assignments, slide images, figures, model weights, third-party source trees or a scanner-specific whole-slide reader. Earlier comparator training experiments summarised in Supplementary Table S2 are outside the scope of this release. Exact replication of the study requires the original inputs, their order, case keys, model versions and study fold plan. The hospital data are not distributed here.
+The [TCGA directory](tcga/) contains the study cohort, public file identifiers, selected study variables and ordered fold assignments. The repository does not include slide images, figures, model weights, third-party source trees or a scanner-specific whole-slide reader. Earlier comparator training experiments summarised in Supplementary Table S2 are outside the scope of this release. Exact replication of the study requires the original inputs, their order, case keys, model versions and study fold plan. The hospital data are not distributed here.
 
 ## Setup
 
@@ -38,18 +38,18 @@ Prepare a separate, access-controlled working directory using [INPUTS.md](INPUTS
 | `python -m luad score WORK` | Site-held-out classification and tile ranking | votes, tile scores, paired and fixed tile selections |
 | `python -m luad paired WORK` | Figure 2, Tables S4 and S8 | arm summaries, paired contrasts, sign tests, bootstrap intervals and image adjustment |
 | `python -m luad weight WORK` | Figure 3c | equal nuclear and tile weights, site sensitivity |
-| `python -m luad redraw WORK` | Figure 3a–b, Table S11 | 500 redraws excluding the original pairs |
+| `python -m luad redraw WORK` | Figure 3a鈥揵, Table S11 | 500 redraws excluding the original pairs |
 | `python -m luad compare WORK` | Figure 3d, Tables 2 and S12 | paired CellViT and HoVer-NeXt contrasts on identical tiles |
 | `python -m luad expression WORK` | Figure 4, Table S3 | bulk RNA signatures, rank correlations and adjusted associations |
-| `python -m luad joint WORK` | Figure 5, Tables S6–S7 | complete-case flow, patient correlations and HC3 estimates |
+| `python -m luad joint WORK` | Figure 5, Tables S6鈥揝7 | complete-case flow, patient correlations and HC3 estimates |
 | `python -m luad stability WORK` | Figure S2, Table S5 | split-sample repeatability and the 64-tile sensitivity analysis |
-| `python -m luad hospital WORK` | Figures 1, 4 and S3, Tables S9–S10 | cohort AUC intervals, reported Ki-67 and TP53 comparisons |
+| `python -m luad hospital WORK` | Figures 1, 4 and S3, Tables S9鈥揝10 | cohort AUC intervals, reported Ki-67 and TP53 comparisons |
 | `Rscript site_intervals.R WORK` | Table S7 and Figure S4 | site-clustered intervals and leave-one-site-out coefficients |
 
 1. Run the score stage with `--colour` to include the two saturation variants for Figure S4. Supply the original and altered embeddings in matching tile order. The hospital ensemble averages five voting fractions for a patient but five continuous decisions for each tile.
 2. Between scoring and paired analysis, prepare the local nuclear measurements for the selected keys as described in INPUTS.md. Existing validated intermediates can be used to start downstream.
 3. Run the remaining stages in the order shown. The expression analysis uses 10,000 resamples for each association. Stability uses 500 permutations. The hospital analysis uses 99,999 permutations for Ki-67.
-4. Render Figure 3 with `python -m luad figure3 WORK`. Use `Rscript figures.R WORK` for Figures 1, 4, 5 and S1–S4. Add `--raster` for PNG and TIFF. Figure 2 requires additional authorised image inputs and `Rscript figure2.R WORK`. The R panels contain study-specific captions, axis limits, sample sizes and checks against the reported cohort. Do not reuse their labels for a new cohort.
+4. Render Figure 3 with `python -m luad figure3 WORK`. Use `Rscript figures.R WORK` for Figures 1, 4, 5 and S1鈥揝4. Add `--raster` for PNG and TIFF. Figure 2 requires additional authorised image inputs and `Rscript figure2.R WORK`. The R panels contain study-specific captions, axis limits, sample sizes and checks against the reported cohort. Do not reuse their labels for a new cohort.
 
 ## Interpretation and reproducibility checks
 

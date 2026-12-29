@@ -1,4 +1,4 @@
-# Source-only repository. Keep all research workspaces outside this directory.
+# Code and selected TCGA files only. Keep all research workspaces outside this directory.
 *
 !/.gitignore
 !/README.md
@@ -11,3 +11,10 @@
 !/luad/
 !/luad/*.py
 /luad/__pycache__/
+
+!/tcga/
+!/tcga/README.md
+!/tcga/cohort.csv
+!/tcga/slides.tsv
+!/tcga/rna.csv
+!/tcga/folds.json
